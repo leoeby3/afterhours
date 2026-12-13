@@ -26,6 +26,10 @@ const POOLS: Record<CategoryId, string[]> = {
   attraction: [
     "photo-1496442226666-8d4d0e62e6e9", "photo-1513635269975-59663e0ac1ad", "photo-1534190760961-74e8c1c5c3da",
   ],
+  social: [
+    "photo-1511795409834-ef04bbd61622", "photo-1533174072545-7a4b6ad7a6c3", "photo-1525268323446-0505b6fe7778",
+    "photo-1514933651103-005eec06c04b",
+  ],
   experience: [
     "photo-1492684223066-81342ee5ff30", "photo-1511795409834-ef04bbd61622", "photo-1533174072545-7a4b6ad7a6c3",
     "photo-1506157786151-b8491531f063", "photo-1508700115892-45ecd05ae2ad",
@@ -44,11 +48,13 @@ function hash(s: string) {
 
 /** Ordered list of photo ids for a place: its own images first, then category picks. */
 export function placePhotoIds(place: Place): string[] {
+  const city = cityById(place.cityId);
+  // Landmarks only ever show photos of their own city; otherwise generated art (never another city's skyline).
+  if (place.category === "attraction") return Array.from(new Set([...(place.images ?? []), ...(city?.images ?? [])]));
   const pool = POOLS[place.category];
   const h = hash(place.id);
   const picks = [0, 1, 2].map((i) => pool[(h + i * 3) % pool.length]);
-  const city = cityById(place.cityId);
-  const ids = [...(place.images ?? []), ...picks, ...(place.category === "attraction" && city ? city.images : [])];
+  const ids = [...(place.images ?? []), ...picks];
   return Array.from(new Set(ids));
 }
 

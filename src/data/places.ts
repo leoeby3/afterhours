@@ -1,10 +1,11 @@
 import type { Place } from "@/types";
+import { MORE_PLACES } from "./places.more";
 
 /**
  * Sample data. Restaurants, bars, venues and experiences are fictional, placed
  * in real neighborhoods. Landmarks (bridges, observatories, museums) are real.
  */
-export const PLACES: Place[] = [
+const CORE_PLACES: Place[] = [
   // ─────────────────────────────── NEW YORK ───────────────────────────────
   {
     id: "lumen-room", cityId: "new-york", name: "Lumen Room", category: "dining", kind: "Tasting counter",
@@ -515,6 +516,9 @@ export const PLACES: Place[] = [
     hours: "Apr–Oct · Thu–Sun · 7:30 PM", slot: "early", duration: 90,
   },
 ];
+
+/** Original 50 listings plus the expanded cities. */
+export const PLACES: Place[] = [...CORE_PLACES.map((p) => ({ ...p, verified: p.category === "attraction" })), ...MORE_PLACES];
 
 export const placeById = (id: string | null | undefined) => PLACES.find((p) => p.id === id);
 export const placesInCity = (cityId: string) => PLACES.filter((p) => p.cityId === cityId);

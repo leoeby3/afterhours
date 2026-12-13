@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useStore, useUI } from "@/store/useStore";
 import { placeById } from "@/data/places";
 import { cityById } from "@/data/cities";
+import { useSocial } from "@/store/social";
 
 /** Add a place to tonight's plan, with toasts and a confirm when the plan is in another city. */
 export function useAddToNight() {
@@ -39,6 +40,7 @@ export function useToggleFavorite() {
     (placeId: string) => {
       const place = placeById(placeId);
       const on = toggle(placeId);
+      useSocial.getState().logDiscover(placeId, on);
       toast(on
         ? { title: "Saved to your collection", body: place?.name, tone: "volt", action: { label: "Open saved", to: "/saved" } }
         : { title: "Removed from saved", body: place?.name, tone: "neutral" });

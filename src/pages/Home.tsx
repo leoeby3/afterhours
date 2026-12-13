@@ -2,13 +2,16 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Clock, Dices, MapPin, MoonStar, Plus, Sparkles } from "lucide-react";
-import { CITIES } from "@/data/cities";
+import { CITIES, HERO_CITY_IDS, cityById } from "@/data/cities";
+
+const HERO = HERO_CITY_IDS.map((id) => cityById(id)!);
 import { PLACES, placeById, placesInCity } from "@/data/places";
 import { CATEGORIES } from "@/data/categories";
 import { cityImages, placeImages } from "@/lib/images";
 import { cn, formatTime, localTime, money, nightTotals } from "@/lib/utils";
 import { useStore } from "@/store/useStore";
 import { CityCard, PlaceCard } from "@/components/cards";
+import { SocialPulse } from "@/components/SocialPulse";
 import { CategoryBadge, Container, Page, PriceTag, Rating, SectionHeader, SmartImage, placeColor, useNow } from "@/components/ui";
 
 const ROTATE_MS = 8000;
@@ -18,6 +21,7 @@ export default function Home() {
     <Page>
       <Hero />
       <Marquee />
+      <SocialPulse />
       <Destinations />
       <TheEdit />
       <Categories />
@@ -32,12 +36,12 @@ function Hero() {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const now = useNow();
-  const city = CITIES[idx];
+  const city = HERO[idx];
   const pickOfNight = useMemo(() => placesInCity(city.id).find((p) => p.featured && p.category !== "attraction") ?? placesInCity(city.id)[0], [city.id]);
 
   useEffect(() => {
     if (paused) return;
-    const t = setTimeout(() => setIdx((i) => (i + 1) % CITIES.length), ROTATE_MS);
+    const t = setTimeout(() => setIdx((i) => (i + 1) % HERO.length), ROTATE_MS);
     return () => clearTimeout(t);
   }, [idx, paused]);
 
@@ -73,7 +77,7 @@ function Hero() {
 
             <AnimatePresence mode="wait">
               <motion.p key={city.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="mt-7 max-w-xl text-base leading-relaxed text-night-200 sm:text-lg">
-                {city.tagline} Curated restaurants, hidden bars, live music and experiences across five cities, plus a planner that turns them into the perfect night.
+                {city.tagline} Curated restaurants, hidden bars, live music and college-town favorites across {CITIES.length} cities, plus your friends, events and a planner that turns it all into the perfect night.
               </motion.p>
             </AnimatePresence>
 
@@ -113,7 +117,7 @@ function Hero() {
         </div>
 
         <div className="mt-12 grid grid-cols-5 gap-2 sm:gap-4" role="tablist" aria-label="Featured city">
-          {CITIES.map((c, i) => (
+          {HERO.map((c, i) => (
             <button key={c.id} role="tab" aria-selected={i === idx} onClick={() => setIdx(i)} className="group text-left">
               <div className="relative h-[2px] overflow-hidden rounded-full bg-white/15">
                 {i === idx && (
@@ -153,10 +157,16 @@ function Destinations() {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <SectionHeader eyebrow="Destinations" title={<>Five cities. <span className="italic text-night-300">Infinite nights.</span></>} to="/cities" linkLabel="All cities" />
+        <SectionHeader eyebrow="Destinations" title={<>{CITIES.length} cities. <span className="italic text-night-300">Infinite nights.</span></>} to="/cities" linkLabel="All cities" />
       </Container>
       <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:gap-5 sm:px-8 lg:mx-auto lg:grid lg:max-w-[1400px] lg:grid-cols-5 lg:overflow-visible lg:px-12">
-        {CITIES.map((c, i) => <CityCard key={c.id} city={c} index={i} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-auto" />)}
+        {HERO.map((c, i) => <CityCard key={c.id} city={c} index={i} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-auto" />)}
+      </div>
+      <Container className="mt-16">
+        <SectionHeader eyebrow="College towns" title={<>Where the <span className="italic text-gradient">campus</span> goes out</>} to="/cities?kind=college" linkLabel={`All ${CITIES.filter((c) => c.kind === "college").length} college towns`} />
+      </Container>
+      <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-12">
+        {CITIES.filter((c) => c.kind === "college").slice(0, 12).map((c, i) => <CityCard key={c.id} city={c} index={i % 5} className="w-[64vw] shrink-0 snap-start sm:w-[260px]" />)}
       </div>
     </section>
   );

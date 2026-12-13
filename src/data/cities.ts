@@ -1,8 +1,11 @@
 import type { City } from "@/types";
+import { MORE_CITIES } from "./cities.more";
 
-export const CITIES: City[] = [
+const CORE_CITIES: City[] = [
   {
     id: "new-york",
+    kind: "major",
+    state: "NY",
     name: "New York",
     short: "NYC",
     country: "United States",
@@ -26,6 +29,8 @@ export const CITIES: City[] = [
   },
   {
     id: "miami",
+    kind: "major",
+    state: "FL",
     name: "Miami",
     short: "MIA",
     country: "United States",
@@ -48,6 +53,8 @@ export const CITIES: City[] = [
   },
   {
     id: "los-angeles",
+    kind: "major",
+    state: "CA",
     name: "Los Angeles",
     short: "LA",
     country: "United States",
@@ -71,6 +78,7 @@ export const CITIES: City[] = [
   },
   {
     id: "london",
+    kind: "major",
     name: "London",
     short: "LDN",
     country: "United Kingdom",
@@ -94,6 +102,8 @@ export const CITIES: City[] = [
   },
   {
     id: "philadelphia",
+    kind: "major",
+    state: "PA",
     name: "Philadelphia",
     short: "PHL",
     country: "United States",
@@ -115,5 +125,10 @@ export const CITIES: City[] = [
     accent: "#ffd166",
   },
 ];
+
+/** The five original cities with full photography, featured on the homepage hero. */
+export const HERO_CITY_IDS = CORE_CITIES.map((c) => c.id);
+
+export const CITIES: City[] = [...CORE_CITIES, ...MORE_CITIES];
 
 export const cityById = (id: string | null | undefined) => CITIES.find((c) => c.id === id);

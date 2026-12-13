@@ -1,4 +1,4 @@
-import { Disc3, Drama, Landmark, Martini, Sparkles, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { Disc3, Drama, Landmark, Martini, Sparkles, Users, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import type { CategoryId, VibeId } from "@/types";
 
 export interface CategoryMeta {
@@ -17,6 +17,7 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: "entertainment", label: "Entertainment", plural: "Entertainment", icon: Drama, color: "#5b8cff", blurb: "Comedy, cinema, theatre and games." },
   { id: "attraction", label: "Attractions", plural: "Attractions", icon: Landmark, color: "#ffd166", blurb: "Landmarks and views that hit different at night." },
   { id: "experience", label: "Experiences", plural: "Experiences", icon: Sparkles, color: "#3df5ff", blurb: "Boats, drives and nights you'll tell stories about." },
+  { id: "social", label: "Hangouts", plural: "Social hangouts", icon: Users, color: "#c6ff3d", blurb: "Beer gardens, food-truck parks and lawns where everyone meets up." },
 ];
 
 export const categoryMeta = (id: CategoryId) => CATEGORIES.find((c) => c.id === id)!;

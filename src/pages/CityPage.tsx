@@ -1,16 +1,16 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Clock, Dices, Map as MapIcon, MapPin, Wallet, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarDays, Clock, Dices, GraduationCap, Map as MapIcon, MapPin, Wallet, X } from "lucide-react";
 import type { CategoryId } from "@/types";
 import { CITIES, cityById } from "@/data/cities";
 import { placesInCity } from "@/data/places";
 import { CATEGORIES, categoryMeta } from "@/data/categories";
-import { cityImages } from "@/lib/images";
+import { CityVisual } from "@/components/CityArt";
 import { cn, localTime, money } from "@/lib/utils";
 import { CityCard, PlaceCard, PlaceRow } from "@/components/cards";
 import { MapView } from "@/components/MapView";
-import { Container, EmptyState, Page, SectionHeader, SmartImage, useNow } from "@/components/ui";
+import { Container, EmptyState, Page, SectionHeader, useNow } from "@/components/ui";
 import NotFound from "./NotFound";
 
 export default function CityPage() {
@@ -37,14 +37,19 @@ export default function CityPage() {
     <Page>
       {/* Hero */}
       <section className="relative isolate h-[88svh] min-h-[560px] overflow-hidden">
-        <SmartImage srcs={cityImages(city.id, 2000)} alt={city.name} color={city.accent} className="absolute inset-0 -z-10" kenburns eager />
+        <CityVisual city={city} w={2000} className="absolute inset-0 -z-10" kenburns eager />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night-900 via-night-900/50 to-black/40" />
         <div className="absolute -bottom-32 left-1/4 -z-10 h-96 w-[700px] rounded-full blur-[140px]" style={{ background: `${city.accent}40` }} />
         <Container className="flex h-full flex-col justify-end pb-14">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
             <div className="mb-5 flex flex-wrap items-center gap-3 text-xs">
               <Link to="/cities" className="rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-night-200 backdrop-blur-md hover:text-white">All cities</Link>
-              <span className="font-mono tracking-widest text-night-200">{city.country.toUpperCase()}</span>
+              <span className="font-mono tracking-widest text-night-200">{city.state ? `${city.state} · ` : ""}{city.country.toUpperCase()}</span>
+              {city.university && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-white backdrop-blur-md" style={{ borderColor: `${city.accent}66`, background: `${city.accent}22` }}>
+                  <GraduationCap className="h-3.5 w-3.5" style={{ color: city.accent }} />{city.university.name} · {city.university.mascot}
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5 font-mono text-night-200"><Clock className="h-3.5 w-3.5" />{localTime(city.timezone, now)}</span>
             </div>
             <h1 className="display text-[clamp(4rem,14vw,12rem)] font-light leading-[0.82] tracking-tightest text-white">{city.name}</h1>
@@ -57,12 +62,17 @@ export default function CityPage() {
       <Container className="grid gap-12 py-16 lg:grid-cols-[1.3fr_1fr] lg:py-20">
         <div>
           <p className="text-xl leading-relaxed text-night-200 sm:text-2xl sm:leading-relaxed">{city.blurb}</p>
+          <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-night-400">
+            <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-neon-lime" />
+            Landmarks marked “Real place” are real public locations (coordinates approximate). Restaurants, bars and venues are demo listings created for this preview.
+          </p>
           <div className="mt-8 flex flex-wrap gap-2">
             {city.bestFor.map((b) => <span key={b} className="rounded-full border border-white/10 px-3.5 py-1.5 text-sm text-night-200">{b}</span>)}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to={`/surprise?city=${city.id}`} className="btn btn-lg btn-ember"><Dices className="h-5 w-5" /> Plan a night in {city.short}</Link>
             <Link to={`/map?city=${city.id}`} className="btn btn-lg btn-ghost"><MapIcon className="h-5 w-5" /> Open map</Link>
+            <Link to={`/events?city=${city.id}`} className="btn btn-lg btn-ghost"><CalendarDays className="h-5 w-5" /> Events</Link>
           </div>
         </div>
         <dl className="grid grid-cols-2 gap-px self-start overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.07]">
@@ -70,7 +80,7 @@ export default function CityPage() {
             { k: "Curated places", v: places.length, icon: MapPin },
             { k: "Neighborhoods", v: hoods.length, icon: MapIcon },
             { k: "Avg. per stop", v: money(avg, city.currency), icon: Wallet },
-            { k: "Last call", v: city.lastCall, icon: Clock },
+            city.lastCall ? { k: "Last call (approx.)", v: city.lastCall, icon: Clock } : { k: city.university ? "Home team" : "Local time", v: city.university ? city.university.mascot : localTime(city.timezone, now), icon: city.university ? GraduationCap : Clock },
           ].map((s) => (
             <div key={s.k} className="bg-night-850 p-6">
               <s.icon className="mb-6 h-4 w-4 text-night-400" />
@@ -168,9 +178,9 @@ export default function CityPage() {
 
       {/* Other cities */}
       <Container className="py-16">
-        <SectionHeader eyebrow="Keep exploring" title={<>Other cities, <span className="italic">other nights</span></>} to="/cities" linkLabel="All cities" />
+        <SectionHeader eyebrow="Keep exploring" title={<>{city.kind === "college" ? "Nearby college towns" : "Other cities"}, <span className="italic">other nights</span></>} to={`/cities?kind=${city.kind}`} linkLabel="See all" />
         <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
-          {CITIES.filter((c) => c.id !== city.id).map((c, i) => <CityCard key={c.id} city={c} index={i} className="w-[70vw] shrink-0 sm:w-auto" />)}
+          {CITIES.filter((c) => c.id !== city.id && c.kind === city.kind).sort((a, b) => Math.hypot(a.center[0] - city.center[0], a.center[1] - city.center[1]) - Math.hypot(b.center[0] - city.center[0], b.center[1] - city.center[1])).slice(0, 4).map((c, i) => <CityCard key={c.id} city={c} index={i} className="w-[70vw] shrink-0 sm:w-auto" />)}
         </div>
       </Container>
     </Page>

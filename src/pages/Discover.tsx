@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import type { CategoryId, Place } from "@/types";
-import { CITIES } from "@/data/cities";
+import { CITIES, cityById } from "@/data/cities";
+import { CityPicker } from "@/components/CityPicker";
 import { PLACES } from "@/data/places";
 import { CATEGORIES, VIBES } from "@/data/categories";
 import { cn } from "@/lib/utils";
@@ -97,8 +98,11 @@ export default function Discover() {
         {/* Filters */}
         <div className="mt-6 space-y-3">
           <FilterRow label="City">
-            <button onClick={() => update({ city: null })} className={cn("chip", !city && "chip-on")}>All cities</button>
-            {CITIES.map((c) => <button key={c.id} onClick={() => update({ city: city === c.id ? null : c.id })} className={cn("chip", city === c.id && "chip-on")}>{c.name}</button>)}
+            <CityPicker value={city || null} onChange={(id) => update({ city: id })} allowAll className="w-full sm:w-72" />
+            {["new-york", "miami", "austin", "nashville", "state-college", "athens-ga"].map((id) => {
+              const c = cityById(id)!;
+              return <button key={id} onClick={() => update({ city: city === id ? null : id })} className={cn("chip hidden sm:inline-flex", city === id && "chip-on")}>{c.name}</button>;
+            })}
           </FilterRow>
           <FilterRow label="Type">
             {CATEGORIES.map((c) => {
@@ -165,7 +169,7 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
   return (
     <div className="flex items-center gap-3">
       <span className="eyebrow hidden w-12 shrink-0 sm:block">{label}</span>
-      <div className="no-scrollbar -mx-5 flex flex-1 items-center gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">{children}</div>
+      <div className="no-scrollbar -mx-5 flex flex-1 items-center gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&:has([aria-expanded=true])]:overflow-visible">{children}</div>
     </div>
   );
 }

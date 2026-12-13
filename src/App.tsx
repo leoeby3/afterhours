@@ -13,6 +13,15 @@ const PlaceDetail = lazy(() => import("@/pages/PlaceDetail"));
 const Planner = lazy(() => import("@/pages/Planner"));
 const Surprise = lazy(() => import("@/pages/Surprise"));
 const Saved = lazy(() => import("@/pages/Saved"));
+const SocialMap = lazy(() => import("@/pages/SocialMap"));
+const Friends = lazy(() => import("@/pages/Friends"));
+const Feed = lazy(() => import("@/pages/Feed"));
+const Leaderboards = lazy(() => import("@/pages/Leaderboards"));
+const Events = lazy(() => import("@/pages/Events"));
+const EventDetail = lazy(() => import("@/pages/EventDetail"));
+const Profile = lazy(() => import("@/pages/Profile"));
+const GroupPlans = lazy(() => import("@/pages/GroupPlans"));
+const GroupPlan = lazy(() => import("@/pages/GroupPlan"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 export default function App() {
@@ -31,6 +40,16 @@ export default function App() {
             <Route path="/planner" element={<Planner />} />
             <Route path="/surprise" element={<Surprise />} />
             <Route path="/saved" element={<Saved />} />
+            <Route path="/social-map" element={<SocialMap />} />
+            <Route path="/friends" element={<Friends />} />
+            <Route path="/feed" element={<Feed />} />
+            <Route path="/leaderboards" element={<Leaderboards />} />
+            <Route path="/events" element={<Events />} />
+            <Route path="/event/:eventId" element={<EventDetail />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/u/:userId" element={<Profile />} />
+            <Route path="/planner/groups" element={<GroupPlans />} />
+            <Route path="/planner/group/:planId" element={<GroupPlan />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AnimatePresence>

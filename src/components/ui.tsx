@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Heart, Star } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, FlaskConical, Heart, Star } from "lucide-react";
 import type { CategoryId, Place } from "@/types";
 import { categoryMeta } from "@/data/categories";
 import { cn } from "@/lib/utils";
@@ -211,4 +211,26 @@ export function useNow(ms = 30000) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setNow(new Date()), ms); return () => clearInterval(t); }, [ms]);
   return now;
+}
+
+/** Distinguishes real public places from fictional demo listings. */
+export function SourceBadge({ verified, className, compact }: { verified?: boolean; className?: string; compact?: boolean }) {
+  return verified ? (
+    <span title="A real public place. Coordinates are approximate." className={cn("inline-flex items-center gap-1 rounded-full border border-neon-lime/30 bg-neon-lime/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-neon-lime", className)}>
+      <BadgeCheck className="h-3 w-3" />{compact ? "Real" : "Real place"}
+    </span>
+  ) : (
+    <span title="Fictional venue created for this demo." className={cn("inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/40 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-night-300 backdrop-blur-md", className)}>
+      <FlaskConical className="h-3 w-3" />{compact ? "Demo" : "Demo listing"}
+    </span>
+  );
+}
+
+/** Marks sample accounts, locations and events. */
+export function DemoBadge({ label = "Demo", className }: { label?: string; className?: string }) {
+  return (
+    <span title="Sample data included with the AFTERHOURS demo" className={cn("inline-flex shrink-0 items-center rounded-full border border-white/15 px-1.5 py-px font-mono text-[9px] uppercase tracking-widest text-night-400", className)}>
+      {label}
+    </span>
+  );
 }

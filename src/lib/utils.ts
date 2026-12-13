@@ -100,3 +100,28 @@ export function shuffle<T>(arr: T[]): T[] {
   }
   return a;
 }
+
+export function timeAgo(at: number, now = Date.now()) {
+  const m = Math.max(0, Math.round((now - at) / 60000));
+  if (m < 1) return "just now";
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  const d = Math.round(h / 24);
+  if (d < 7) return `${d}d ago`;
+  return new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+export function dayLabel(offset: number) {
+  if (offset === 0) return "Tonight";
+  if (offset === 1) return "Tomorrow";
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+
+/** "2026-12-19" → "Dec 19" */
+export function shortDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}

@@ -12,6 +12,7 @@ import { CATEGORIES, categoryMeta } from "@/data/categories";
 import { placeImages } from "@/lib/images";
 import { cn, eveningMinutes, formatDate, formatDuration, formatTime, fromMinutes, money, nightTotals } from "@/lib/utils";
 import { useStore, useUI } from "@/store/useStore";
+import { useSocial } from "@/store/social";
 import { useAddToNight } from "@/lib/actions";
 import { MapView } from "@/components/MapView";
 import { PlaceRow } from "@/components/cards";
@@ -68,7 +69,10 @@ function Header() {
   const city = cityById(night.cityId);
   return (
     <div>
-      <div className="eyebrow mb-4 flex items-center gap-2"><MoonStar className="h-3.5 w-3.5 text-ember" />Night planner{city && <span className="text-night-500">· {city.name}</span>}</div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="eyebrow flex items-center gap-2"><MoonStar className="h-3.5 w-3.5 text-ember" />Night planner{city && <span className="text-night-500">· {city.name}</span>}</div>
+        <Link to="/planner/groups" className="btn btn-sm btn-ghost"><Users className="h-4 w-4" /> Group plans</Link>
+      </div>
       <input
         value={night.name}
         onChange={(e) => updateNight({ name: e.target.value })}
@@ -101,7 +105,7 @@ function EmptyPlan() {
         <Link to="/surprise" className="btn btn-md btn-ember"><Dices className="h-4 w-4" />Surprise me</Link>
       </EmptyState>
       <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {CITIES.map((c) => (
+        {CITIES.filter((c) => ["new-york", "miami", "austin", "nashville", "state-college"].includes(c.id)).map((c) => (
           <Link key={c.id} to={`/city/${c.id}`} className="group rounded-2xl border border-white/[0.07] bg-night-850 p-4 transition hover:border-white/20">
             <div className="mb-6 h-1 w-8 rounded-full transition-all group-hover:w-14" style={{ background: c.accent }} />
             <div className="display text-xl text-white">{c.name}</div>
@@ -333,7 +337,7 @@ function Summary() {
         )}
 
         <button
-          onClick={() => { const s = saveNight(); if (s) toast({ title: isSaved ? "Night updated" : "Night saved", body: s.name, tone: "volt", action: { label: "View", to: "/saved?tab=nights" } }); }}
+          onClick={() => { const s = saveNight(); if (s) useSocial.getState().logPlan(s); if (s) toast({ title: isSaved ? "Night updated" : "Night saved", body: s.name, tone: "volt", action: { label: "View", to: "/saved?tab=nights" } }); }}
           className="btn btn-md btn-volt relative mt-6 w-full"
         ><BookmarkPlus className="h-4 w-4" />{isSaved ? "Update saved night" : "Save this night"}</button>
         <div className="relative mt-2 grid grid-cols-2 gap-2">

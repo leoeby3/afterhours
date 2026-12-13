@@ -10,7 +10,8 @@ import { cn, formatDuration, money } from "@/lib/utils";
 import { useStore, useUI } from "@/store/useStore";
 import { AddToNightButton, PlaceCard } from "@/components/cards";
 import { MapView } from "@/components/MapView";
-import { CategoryBadge, Container, FavoriteButton, Page, PriceTag, Rating, SectionHeader, SmartImage, placeColor } from "@/components/ui";
+import { CategoryBadge, Container, FavoriteButton, Page, PriceTag, Rating, SectionHeader, SmartImage, SourceBadge, placeColor } from "@/components/ui";
+import { PlaceSocial } from "@/components/PlaceSocial";
 import NotFound from "./NotFound";
 
 const SLOT_LABEL = { early: "Early evening", prime: "Prime time (9–11 PM)", late: "Late night" } as const;
@@ -67,7 +68,7 @@ export default function PlaceDetail() {
             </nav>
             <div className="flex flex-wrap items-end justify-between gap-8">
               <div className="max-w-3xl">
-                <CategoryBadge category={place.category} kind={place.kind} solid />
+                <div className="flex flex-wrap items-center gap-2"><CategoryBadge category={place.category} kind={place.kind} solid /><SourceBadge verified={place.verified} /></div>
                 <h1 className="display mt-4 text-[clamp(3rem,9vw,7.5rem)] font-light leading-[0.88] tracking-tightest text-white">{place.name}</h1>
                 <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-night-200">
                   <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{place.neighborhood}, {city.name}</span>
@@ -133,6 +134,7 @@ export default function PlaceDetail() {
         </article>
 
         <aside className="space-y-4 lg:sticky lg:top-40 lg:self-start">
+          <PlaceSocial place={place} />
           <div className="rounded-3xl border border-white/[0.07] bg-night-850 p-6">
             <dl className="space-y-5">
               <Info icon={MapPin} k="Address" v={place.address} />

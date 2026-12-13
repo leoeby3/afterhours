@@ -1,10 +1,23 @@
-export type CategoryId = "dining" | "nightlife" | "music" | "entertainment" | "attraction" | "experience";
+export type CategoryId = "dining" | "nightlife" | "music" | "entertainment" | "attraction" | "experience" | "social";
 export type VibeId = "date" | "big-night" | "low-key" | "culture" | "friends";
 export type Price = 1 | 2 | 3 | 4;
 export type Slot = "early" | "prime" | "late";
 
+export interface University {
+  name: string;
+  short: string;
+  mascot: string;
+  colors: [string, string];
+}
+
 export interface City {
   id: string;
+  /** "college" towns are built around a university; "major" are big metros */
+  kind: "college" | "major";
+  state?: string;
+  university?: University;
+  /** One-line personality shown on cards */
+  vibe?: string;
   name: string;
   short: string;
   country: string;
@@ -17,7 +30,8 @@ export interface City {
   images: string[];
   neighborhoods: string[];
   bestFor: string[];
-  lastCall: string;
+  /** Approximate typical bar close, where known */
+  lastCall?: string;
   accent: string;
 }
 
@@ -46,6 +60,8 @@ export interface Place {
   duration: number;
   featured?: boolean;
   images?: string[];
+  /** true = a real, verifiable public landmark. false/undefined = fictional demo listing. */
+  verified?: boolean;
 }
 
 export interface Stop {

@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BookmarkPlus, Dices, Lock, LockOpen, MapPin, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowRight, BookmarkPlus, Dices, Lock, LockOpen, MapPin, RefreshCw, Shuffle, Sparkles } from "lucide-react";
 import type { Night, Place, Price, VibeId } from "@/types";
 import { CITIES, cityById } from "@/data/cities";
+import { CityPicker } from "@/components/CityPicker";
 import { VIBES, categoryMeta } from "@/data/categories";
 import { generateNight, nightName, reelPool, scheduleStops, slotLabels, type GeneratedStop } from "@/lib/generator";
 import { placeImages } from "@/lib/images";
 import { cn, formatDuration, formatTime, money, nightTotals, todayISO, uid } from "@/lib/utils";
 import { useStore, useUI } from "@/store/useStore";
+import { useSocial } from "@/store/social";
 import { Container, Page, PriceTag, Rating, SmartImage, placeColor } from "@/components/ui";
 
 type Count = 3 | 4 | 5;
@@ -82,7 +84,8 @@ export default function Surprise() {
     if (!night) return;
     const prev = useStore.getState().night;
     loadNight(night);
-    saveNight();
+    const saved = saveNight();
+    if (saved) useSocial.getState().logPlan(saved);
     loadNight(prev);
     toast({ title: "Night saved", body: night.name, tone: "volt", action: { label: "View", to: "/saved?tab=nights" } });
   }
@@ -101,7 +104,8 @@ export default function Surprise() {
         <div className="mx-auto mt-12 max-w-4xl rounded-[32px] border border-white/[0.08] bg-night-850/80 p-5 backdrop-blur-xl sm:p-8">
           <div className="grid gap-7 md:grid-cols-2">
             <Control label="City">
-              {CITIES.map((c) => <button key={c.id} onClick={() => setCityId(c.id)} className={cn("chip", cityId === c.id && "chip-on")}>{c.name}</button>)}
+              <CityPicker value={cityId} onChange={(id) => id && setCityId(id)} className="w-full" />
+              <button onClick={() => setCityId(CITIES[Math.floor(Math.random() * CITIES.length)].id)} className="chip"><Shuffle className="h-3.5 w-3.5" />Random city</button>
             </Control>
             <Control label="Vibe">
               <button onClick={() => setVibe(null)} className={cn("chip", !vibe && "chip-on")}>Anything</button>

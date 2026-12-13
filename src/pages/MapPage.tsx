@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Clock, Heart, MapPin, Search, X } from "lucide-react";
 import type { CategoryId } from "@/types";
 import { CITIES, cityById } from "@/data/cities";
+import { CityPicker } from "@/components/CityPicker";
 import { placesInCity } from "@/data/places";
 import { CATEGORIES } from "@/data/categories";
 import { placeImages } from "@/lib/images";
@@ -53,7 +54,7 @@ export default function MapPage() {
             <div className="eyebrow mb-2">Interactive map</div>
             <h1 className="display text-4xl text-white">{city.name} <span className="italic text-night-400">after dark</span></h1>
           </div>
-          <CityPills cityId={cityId} onChange={setCity} short />
+          <CityPicker value={cityId} onChange={(id) => id && setCity(id)} />
           <div className="relative">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-night-400" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${city.name}…`} className="input pl-11" aria-label="Search places on map" />
@@ -75,7 +76,7 @@ export default function MapPage() {
 
         {/* Mobile overlay controls */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] space-y-2 bg-gradient-to-b from-night-900/90 to-transparent p-3 pb-8 lg:hidden">
-          <div className="pointer-events-auto"><CityPills cityId={cityId} onChange={setCity} /></div>
+          <div className="pointer-events-auto"><CityPicker value={cityId} onChange={(id) => id && setCity(id)} /></div>
           <div className="pointer-events-auto"><Filters cats={cats} toggle={toggleCat} clear={() => setCats(new Set())} savedOnly={savedOnly} setSavedOnly={setSavedOnly} compact /></div>
         </div>
 
@@ -143,19 +144,6 @@ export default function MapPage() {
         )}
       </div>
     </main>
-  );
-}
-
-function CityPills({ cityId, onChange, short }: { cityId: string; onChange: (id: string) => void; short?: boolean }) {
-  return (
-    <div className={cn("no-scrollbar flex gap-1.5 overflow-x-auto rounded-full border border-white/[0.07] bg-night-850/90 p-1 backdrop-blur-xl", short && "justify-between")}>
-      {CITIES.map((c) => (
-        <button key={c.id} onClick={() => onChange(c.id)} className={cn("relative h-8 shrink-0 rounded-full px-3.5 text-xs font-medium transition", short && "flex-1", c.id === cityId ? "text-night-950" : "text-night-300 hover:text-white")}>
-          {c.id === cityId && <motion.span layoutId={short ? "map-city-s" : "map-city-m"} className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
-          <span className={cn("relative", short && "font-mono tracking-widest")} title={c.name}>{short ? c.short : c.name}</span>
-        </button>
-      ))}
-    </div>
   );
 }
 

@@ -84,6 +84,18 @@
 .ah-pin.is-active .pin { transform: rotate(-45deg) scale(1.3); box-shadow: 0 0 0 3px #fff, 0 0 30px 4px var(--c); }
 .ah-pin.is-active .pulse { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 9999px; background: var(--c); animation: ping2 1.6s cubic-bezier(0,0,.2,1) infinite; z-index: -1; }
 .ah-pin.is-dim { opacity: 0.35; }
+
+/* Social map markers */
+.ah-friend, .ah-spot { background: none; border: none; }
+.ah-friend-wrap { position: relative; width: 44px; height: 44px; }
+.ah-friend-av { position: absolute; inset: 0; border-radius: 9999px; overflow: hidden; display: grid; place-items: center; color: #fff; font: 600 15px 'Inter Tight Variable', sans-serif; box-shadow: 0 0 0 3px #0b0a10, 0 0 0 5px var(--c), 0 10px 30px -6px var(--c); transition: transform .2s; }
+.ah-friend:hover .ah-friend-av { transform: scale(1.1); }
+.ah-friend-pulse { pointer-events: none; position: absolute; inset: -4px; border-radius: 9999px; background: var(--c); opacity: .3; animation: ahping 2.4s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes ahping { 0% { transform: scale(.9); opacity: .45 } 100% { transform: scale(1.6); opacity: 0 } }
+.ah-friend-tag { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; border-radius: 9999px; background: #0b0a10; border: 1px solid rgba(255,255,255,.15); padding: 0 5px; font: 600 8px/13px 'JetBrains Mono Variable', monospace; letter-spacing: .12em; text-transform: uppercase; color: #cfcbe0; }
+.ah-spot-pin { position: relative; width: 30px; height: 30px; border-radius: 9999px; display: grid; place-items: center; background: #0b0a10; border: 2px solid var(--c); color: var(--c); font-size: 14px; box-shadow: 0 6px 20px -4px var(--c); transition: transform .2s; }
+.ah-spot:hover .ah-spot-pin { transform: scale(1.15); }
+.ah-spot-pin b { position: absolute; right: -7px; top: -7px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9999px; background: var(--c); color: #0b0a10; font: 700 10px/17px 'Inter Tight Variable', sans-serif; text-align: center; }
 @keyframes ping2 { 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(2.8); opacity: 0 } }
 
 @media (prefers-reduced-motion: reduce) {
