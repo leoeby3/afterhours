@@ -7,7 +7,6 @@ Built with React 18, TypeScript, Vite, Tailwind CSS, Lucide icons, Leaflet (via 
 ## Run it
 
 ```bash
-cd afterhours
 npm install
 npm run dev        # http://localhost:5180
 ```
@@ -40,4 +39,4 @@ Favorites, the current night, saved nights and history are stored in `localStora
 
 ## Deploying
 
-`vercel.json` is included. On Vercel, import the repo and set the **Root Directory** to `afterhours`.
+`vercel.json` is included. On Vercel choose **Add New → Project**, import this repository and deploy; Vercel detects Vite and needs no environment variables. Deep links such as `/city/miami` work because every path is rewritten to `index.html`.
