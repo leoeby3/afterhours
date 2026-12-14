@@ -1,9 +1,27 @@
 {
   "name": "afterhours",
-  "private": true,
   "version": "1.0.0",
+  "description": "Nightlife and city-discovery app with a social layer: 48 cities, social map, friends, events, leaderboards and group night planning. Demo data, no backend.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leoeby3/afterhours.git"
+  },
+  "homepage": "https://github.com/leoeby3/afterhours#readme",
+  "keywords": [
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "leaflet",
+    "zustand",
+    "nightlife",
+    "city-guide",
+    "college-towns",
+    "social-map"
+  ],
+  "private": true,
   "type": "module",
-  "description": "AFTERHOURS — nightlife and city discovery",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -21,7 +39,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-leaflet": "^4.2.1",
-    "react-router-dom": "^6.30.6",
+    "react-router-dom": "^7.18.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

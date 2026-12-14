@@ -2,7 +2,7 @@
 
 **The city, after dark.** A nightlife and city-discovery app with a social layer. Explore 48 cities (college towns and major metros), find restaurants, bars, music venues and hangouts, plan your night stop by stop, plan with friends, and see where your friends are headed.
 
-Built with React 18, TypeScript, Vite, Tailwind CSS, Lucide icons, Leaflet (via react-leaflet), Framer Motion and Zustand. No backend and no API keys.
+Built with React 18, React Router 7, TypeScript, Vite, Tailwind CSS, Lucide icons, Leaflet (via react-leaflet), Framer Motion and Zustand. No backend and no API keys.
 
 > **This is a demo build.** All user accounts other than yours, all friend locations and plans, all events and most venues are sample data. Nobody receives your friend requests, location, posts or votes. See [What's real and what's demo](#whats-real-and-whats-demo).
 
@@ -86,3 +86,7 @@ Profile → **Reset social data** restores the starting sample without touching 
 ## Deploying
 
 `vercel.json` is included. On Vercel choose **Add New → Project**, import this repository and deploy; Vercel detects Vite and needs no environment variables. Deep links such as `/city/miami` work because every path is rewritten to `index.html`.
+
+## License
+
+[MIT](LICENSE). Venue names, demo accounts and events in `src/data` are fictional sample content.
